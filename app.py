@@ -170,7 +170,7 @@ def main() -> None:
             help="Live mode is used only when GEMINI_API_KEY is set; otherwise the app falls back to offline.",
         )
         st.caption(f"GEMINI_API_KEY: {'set' if key_set else 'not set'} · model: "
-                   f"`{os.getenv('GEMINI_MODEL', 'gemini-2.5-flash')}`")
+                   f"`{os.getenv('GEMINI_MODEL', 'gemini-3.5-flash-lite')}`")
         run = st.button("Run QA", type="primary", width="stretch")
 
     if run or "report" not in st.session_state or st.session_state.get("client") != client:

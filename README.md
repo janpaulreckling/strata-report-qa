@@ -79,7 +79,7 @@ streamlit run app.py      # interactive demo: select client -> Run QA -> inspect
 
 ### Live Gemini runs (opt-in, billed)
 
-- Set `GEMINI_API_KEY` to use Gemini for claim extraction. Optionally set `GEMINI_MODEL` (default `gemini-2.5-flash`).
+- Set `GEMINI_API_KEY` to use Gemini for claim extraction. Optionally set `GEMINI_MODEL` (default `gemini-3.5-flash-lite`).
 - In the app, choose *Live Gemini*. If no key is set, the app uses the offline extractor and says so in the report notes. A failed live call also falls back to offline, with a note.
 - Live tests are marked `live` and run only with `RUN_LIVE=1 GEMINI_API_KEY=... pytest -m live`. They are never part of CI.
 - The model only extracts claims. It never computes numbers. Its output goes through the same verifier, so the verdicts stay deterministic once the claims are fixed.
@@ -90,26 +90,30 @@ RUN_LIVE=1 GEMINI_API_KEY=your-key pytest -m live -v
 
 ## Live Gemini Verification
 
-This section records the most recent live run against the real Gemini API. It is separate from the offline suite and is not part of CI. The offline suite (74 tests) remains the release gate.
+This section records the most recent live run against the real Gemini API. It is separate from the offline suite and is not part of CI. The offline suite (77 tests) remains the release gate.
 
-- **Date:** 2026-12-10
+### Run 2 (current): 2026-12-10, after the scope-word fix
+
 - **Command:** `RUN_LIVE=1 pytest -m live -v` (key read from the macOS Keychain for the run, not stored in the repo)
-- **Model:** `gemini-3.5-flash-lite`, set via `GEMINI_MODEL`. The default in code, `gemini-2.5-flash`, returned `404 NOT_FOUND` ("no longer available to new users") on this key, so the default needs updating.
+- **Model:** `gemini-3.5-flash-lite`, now the default in code (`DEFAULT_GEMINI_MODEL`). The previous default `gemini-2.5-flash` returned `404 NOT_FOUND` for this key.
+- **Pytest result:** `3 passed, 77 deselected`
+
+| Client | Pytest | Valid claims `SUPPORTED` | Planted errors caught |
+|---|---|---|---|
+| VoltGear | PASS | 4 / 4 | 2 / 2 (`VALUE_MISMATCH`, `ATTRIBUTION_DOUBLE_COUNTING`) |
+| PanelVerse | PASS | 3 / 3 | 2 / 2 (`DIRECTION_MISMATCH`, `PERIOD_MISMATCH`) |
+| Kestrel | PASS | 3 / 3 | 2 / 2 (`DIRECTION_MISMATCH`, `UNSUPPORTED_EVIDENCE`) |
+
+**Result: 0 false positives, 0 false negatives** (6 of 6 planted errors caught, 10 of 10 valid claims pass).
+
+### Run 1 (before the fix): 2026-12-10, `gemini-3.5-flash-lite`
+
 - **Pytest result:** `2 failed, 1 passed, 74 deselected`
+- **Misses:** "Blended CPA dropped by 20%" (PanelVerse) and "Blended CAC decreased by 18%" (Kestrel) were reported as `NEEDS_HUMAN_REVIEW` / `UNSUPPORTED_EVIDENCE` instead of `CONTRADICTED` / `DIRECTION_MISMATCH`. Result: 0 false positives, 2 of 6 planted errors missed.
+- **Root cause:** the model put "Blended" into `unknown_dimensions`. The verifier then reported "dimension not present in source CSVs" and never checked the direction.
+- **Fix applied:** scope words ("blended", "overall", "total", "all channels", "across channels", "combined") are removed from `unknown_dimensions` in `draft_to_claim`, and the prompt tells the model they are scope, not dimensions. Regression tests replay both exact claim lines (`tests/test_e2e_clients.py`).
 
-| Client | Pytest | Valid claims `SUPPORTED` | Planted errors caught | Planted errors missed |
-|---|---|---|---|---|
-| VoltGear | PASS | 4 / 4 | 2 / 2 | none |
-| PanelVerse | FAIL | 3 / 3 | 1 / 2 (`PERIOD_MISMATCH`) | "Blended CPA dropped by 20%": `NEEDS_HUMAN_REVIEW` / `UNSUPPORTED_EVIDENCE` instead of `CONTRADICTED` / `DIRECTION_MISMATCH` |
-| Kestrel | FAIL | 3 / 3 | 1 / 2 (organic webinar: `UNSUPPORTED_EVIDENCE`) | "Blended CAC decreased by 18%": `NEEDS_HUMAN_REVIEW` / `UNSUPPORTED_EVIDENCE` instead of `CONTRADICTED` / `DIRECTION_MISMATCH` |
-
-**Result: 0 false positives, 2 false negatives out of 6 planted errors.**
-
-**Root cause of the two misses:** the model extracted "Blended" correctly as a scope word but put it into `unknown_dimensions`. The prompt lists unknown dimensions as "anything named that is not a channel", and "blended" fits that description. The verifier then correctly reports "dimension not present in source CSVs", so the claim is never checked for direction. The offline parser does not have this problem.
-
-**Planned fix (not yet applied):** treat "blended", "overall", "total" and "all channels" as a scope with no channel filter. Apply this in the prompt and as a deterministic normalization in `draft_to_claim`. Add a regression test for the exact claim lines, then re-run the live suite.
-
-**Not claimed:** these results show one live run on 2026-12-10 with one model. Model output can vary between runs, and a later run may differ.
+**Not claimed:** these are single live runs. Model output can vary between runs, and a later run may differ. Re-run the command above to check.
 
 ## Synthetic data
 

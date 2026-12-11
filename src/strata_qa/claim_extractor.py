@@ -27,7 +27,11 @@ from .models import Claim, ClaimUnit, MetricName
 
 logger = logging.getLogger("strata_qa.claim_extractor")
 
-DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# Words that describe scope (no channel filter), not a dimension. They must never be reported
+# as "dimension not present in source CSVs". Found in the live run of 2026-12-10.
+SCOPE_WORDS: frozenset[str] = frozenset({"blended", "overall", "total", "all channels", "across channels", "combined"})
 
 CHANNEL_ALIASES: dict[str, tuple[str, ...]] = {
     "google_ads": ("google ads",),
@@ -231,7 +235,7 @@ def draft_to_claim(draft: ClaimDraft, claim_number: int, model_label: str) -> Cl
         comparison=draft.comparison,
         direction=direction,  # type: ignore[arg-type]
         is_unique_total=draft.is_unique_total,
-        unknown_dimensions=list(draft.unknown_dimensions),
+        unknown_dimensions=[d for d in draft.unknown_dimensions if d.strip().lower() not in SCOPE_WORDS],
         extractor=model_label,
     )
 
@@ -249,6 +253,8 @@ def _gemini_prompt(text: str, known_channels: Sequence[str]) -> str:
         "sqls, pipeline_usd, cpc, cpa, ctr, roas, cac. Use null if none fits.\n"
         "- channels: use only these identifiers when named: " + ", ".join(known_channels) + ". "
         "Other named channels or dimensions go into unknown_dimensions.\n"
+        "- Words such as 'blended', 'overall', 'total' or 'all channels' describe scope, not a dimension: "
+        "leave channels empty and do NOT list them in unknown_dimensions.\n"
         "- comparison is 'wow' for week-over-week changes, otherwise 'none'.\n"
         "- direction is 'increased' or 'decreased' when the text states one.\n"
         "- is_unique_total is true only if the text presents a summed conversion count as unique/deduplicated.\n\n"

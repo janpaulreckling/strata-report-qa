@@ -143,3 +143,59 @@ def test_live_gemini_still_catches_planted_errors(client):
     for needle, (status, reason) in ANSWER_KEY[client]["planted"].items():
         res = _find(report, needle)
         assert (res.status, res.reason.value if res.reason else None) == (status, reason)
+
+
+# Regression: live run of 2026-12-10. The model put "Blended" into unknown_dimensions, so the verifier
+# reported "dimension not present" instead of checking the direction. Scope words must never be dimensions.
+
+class _FakeResponse:
+    def __init__(self, text):
+        self.text = text
+
+
+class _FakeModels:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def generate_content(self, **kwargs):
+        return _FakeResponse(self._payload)
+
+
+class _FakeClient:
+    def __init__(self, payload, **_):
+        self.models = _FakeModels(payload)
+
+
+def _live_payload(line: int, raw: str, metric: str, value: float) -> str:
+    import json
+
+    return json.dumps([{
+        "source_line": line, "raw_text": raw, "metric": metric, "channels": [],
+        "claimed_value": value, "claimed_unit": "percent", "comparison": "wow",
+        "direction": "decreased", "is_unique_total": False, "unknown_dimensions": ["blended"],
+    }])
+
+
+@pytest.mark.parametrize(
+    ("client", "line", "raw", "metric", "value"),
+    [
+        ("panelverse", 11, "- Blended CPA dropped by 20% week over week.", "cpa", 20.0),
+        ("kestrel", 11, "- Blended CAC decreased by 18% week over week.", "cac", 18.0),
+    ],
+)
+def test_live_blended_scope_is_checked_not_treated_as_unknown_dimension(monkeypatch, client, line, raw, metric, value):
+    from google import genai
+
+    monkeypatch.setattr(genai, "Client", lambda **kw: _FakeClient(_live_payload(line, raw, metric, value)))
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    report = run_client_qa(SYNTHETIC_ROOT / client, mode="live")
+    res = next(r for r in report.results if r.claim.source_line == line)
+    assert res.claim.unknown_dimensions == []
+    assert (res.status, res.reason.value if res.reason else None) == ("CONTRADICTED", "DIRECTION_MISMATCH")
+
+
+def test_default_live_model_is_current(monkeypatch):
+    from strata_qa.claim_extractor import DEFAULT_GEMINI_MODEL
+
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    assert DEFAULT_GEMINI_MODEL == "gemini-3.5-flash-lite"
