@@ -1,0 +1,43 @@
+date,channel,campaign_id,campaign_name,spend,impressions,clicks,conversions,revenue,currency,deduplicated
+2026-11-23,google_ads,G-SHOP-01,Shopping - Core,152.84,27418,600,22,1666.04,USD,false
+2026-11-23,google_ads,G-SHOP-02,Non-brand Search,191.14,23764,583,22,1397.70,USD,false
+2026-11-23,google_ads,G-SHOP-03,Brand Search,117.01,8206,369,28,2058.65,USD,false
+2026-11-24,google_ads,G-SHOP-01,Shopping - Core,139.54,29416,657,26,2098.63,USD,false
+2026-11-24,google_ads,G-SHOP-02,Non-brand Search,180.27,22930,556,21,1446.80,USD,false
+2026-11-24,google_ads,G-SHOP-03,Brand Search,102.63,9347,396,33,2320.26,USD,false
+2026-11-25,google_ads,G-SHOP-01,Shopping - Core,135.05,32924,717,23,1703.69,USD,false
+2026-11-25,google_ads,G-SHOP-02,Non-brand Search,197.25,20977,526,23,1531.29,USD,false
+2026-11-25,google_ads,G-SHOP-03,Brand Search,103.32,8630,403,33,2439.14,USD,false
+2026-11-26,google_ads,G-SHOP-01,Shopping - Core,137.18,29861,632,24,1992.43,USD,false
+2026-11-26,google_ads,G-SHOP-02,Non-brand Search,186.88,20320,476,19,1204.61,USD,false
+2026-11-26,google_ads,G-SHOP-03,Brand Search,115.15,8135,339,28,1872.05,USD,false
+2026-11-27,google_ads,G-SHOP-01,Shopping - Core,158.97,28198,590,23,1679.11,USD,false
+2026-11-27,google_ads,G-SHOP-02,Non-brand Search,166.13,20048,532,23,1511.32,USD,false
+2026-11-27,google_ads,G-SHOP-03,Brand Search,118.95,8290,352,28,2058.15,USD,false
+2026-11-28,google_ads,G-SHOP-01,Shopping - Core,163.63,27851,561,19,1510.22,USD,false
+2026-11-28,google_ads,G-SHOP-02,Non-brand Search,179.59,24034,600,23,1400.16,USD,false
+2026-11-28,google_ads,G-SHOP-03,Brand Search,103.72,8790,414,35,2542.93,USD,false
+2026-11-29,google_ads,G-SHOP-01,Shopping - Core,142.15,30103,659,24,1764.29,USD,false
+2026-11-29,google_ads,G-SHOP-02,Non-brand Search,194.22,22305,547,23,1364.13,USD,false
+2026-11-29,google_ads,G-SHOP-03,Brand Search,113.97,8818,398,32,2284.99,USD,false
+2026-11-30,google_ads,G-SHOP-01,Shopping - Core,154.87,33066,740,29,2200.42,USD,false
+2026-11-30,google_ads,G-SHOP-02,Non-brand Search,193.05,23334,607,24,1501.24,USD,false
+2026-11-30,google_ads,G-SHOP-03,Brand Search,115.19,9494,428,36,2625.14,USD,false
+2026-12-01,google_ads,G-SHOP-01,Shopping - Core,148.00,28986,655,24,1882.97,USD,false
+2026-12-01,google_ads,G-SHOP-02,Non-brand Search,201.06,24773,591,24,1428.99,USD,false
+2026-12-01,google_ads,G-SHOP-03,Brand Search,106.71,10035,424,32,2181.43,USD,false
+2026-12-02,google_ads,G-SHOP-01,Shopping - Core,148.15,32418,648,22,1828.34,USD,false
+2026-12-02,google_ads,G-SHOP-02,Non-brand Search,203.23,21588,547,21,1421.59,USD,false
+2026-12-02,google_ads,G-SHOP-03,Brand Search,116.27,9676,421,32,2130.44,USD,false
+2026-12-03,google_ads,G-SHOP-01,Shopping - Core,173.91,29668,635,20,1666.66,USD,false
+2026-12-03,google_ads,G-SHOP-02,Non-brand Search,203.91,22200,567,25,1662.68,USD,false
+2026-12-03,google_ads,G-SHOP-03,Brand Search,119.88,10041,467,38,2636.67,USD,false
+2026-12-04,google_ads,G-SHOP-01,Shopping - Core,164.79,30667,682,22,1751.60,USD,false
+2026-12-04,google_ads,G-SHOP-02,Non-brand Search,176.36,21516,555,23,1427.53,USD,false
+2026-12-04,google_ads,G-SHOP-03,Brand Search,123.49,10049,422,37,2574.36,USD,false
+2026-12-05,google_ads,G-SHOP-01,Shopping - Core,170.12,31065,604,23,1852.48,USD,false
+2026-12-05,google_ads,G-SHOP-02,Non-brand Search,199.98,21263,496,19,1159.30,USD,false
+2026-12-05,google_ads,G-SHOP-03,Brand Search,125.48,9571,416,35,2417.73,USD,false
+2026-12-06,google_ads,G-SHOP-01,Shopping - Core,143.12,30651,660,21,1654.02,USD,false
+2026-12-06,google_ads,G-SHOP-02,Non-brand Search,205.43,24972,625,26,1717.57,USD,false
+2026-12-06,google_ads,G-SHOP-03,Brand Search,120.50,10180,460,37,2474.92,USD,false

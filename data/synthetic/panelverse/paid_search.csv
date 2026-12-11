@@ -1,0 +1,21 @@
+date,channel,campaign_id,campaign_name,spend,impressions,clicks,conversions,revenue,new_customers,currency,deduplicated
+2026-11-27,paid_search,PSR-BRAND-01,Brand Terms,128.42,5676,366,24,884.59,23,USD,false
+2026-11-27,paid_search,PSR-GEN-02,Generic Subscription Terms,278.21,16598,287,11,457.88,11,USD,false
+2026-11-28,paid_search,PSR-BRAND-01,Brand Terms,129.80,5803,358,21,843.56,21,USD,false
+2026-11-28,paid_search,PSR-GEN-02,Generic Subscription Terms,260.47,19359,355,14,523.31,13,USD,false
+2026-11-29,paid_search,PSR-BRAND-01,Brand Terms,129.16,6005,375,20,806.47,19,USD,false
+2026-11-29,paid_search,PSR-GEN-02,Generic Subscription Terms,259.55,18143,347,13,477.26,12,USD,false
+2026-11-30,paid_search,PSR-BRAND-01,Brand Terms,111.89,5666,331,22,910.75,21,USD,false
+2026-11-30,paid_search,PSR-GEN-02,Generic Subscription Terms,260.16,16420,319,10,387.35,10,USD,false
+2026-12-01,paid_search,PSR-BRAND-01,Brand Terms,121.06,5921,371,24,943.83,23,USD,false
+2026-12-01,paid_search,PSR-GEN-02,Generic Subscription Terms,253.31,19073,318,12,471.10,12,USD,false
+2026-12-02,paid_search,PSR-BRAND-01,Brand Terms,111.57,5665,326,20,730.52,19,USD,false
+2026-12-02,paid_search,PSR-GEN-02,Generic Subscription Terms,269.77,19490,367,14,540.17,13,USD,false
+2026-12-03,paid_search,PSR-BRAND-01,Brand Terms,129.06,5500,323,18,742.57,18,USD,false
+2026-12-03,paid_search,PSR-GEN-02,Generic Subscription Terms,278.65,17716,316,11,449.79,10,USD,false
+2026-12-04,paid_search,PSR-BRAND-01,Brand Terms,119.01,5944,368,23,952.74,22,USD,false
+2026-12-04,paid_search,PSR-GEN-02,Generic Subscription Terms,243.37,16956,306,10,384.85,9,USD,false
+2026-12-05,paid_search,PSR-BRAND-01,Brand Terms,118.87,6143,365,21,814.57,21,USD,false
+2026-12-05,paid_search,PSR-GEN-02,Generic Subscription Terms,282.14,16212,290,9,335.04,8,USD,false
+2026-12-06,paid_search,PSR-BRAND-01,Brand Terms,116.07,6591,383,21,823.95,21,USD,false
+2026-12-06,paid_search,PSR-GEN-02,Generic Subscription Terms,275.61,18142,341,13,509.67,12,USD,false

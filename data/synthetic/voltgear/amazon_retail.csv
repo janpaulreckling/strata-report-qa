@@ -1,0 +1,27 @@
+date,channel,campaign_id,campaign_name,spend,impressions,clicks,conversions,revenue,currency,deduplicated
+2026-11-23,amazon_retail,A-SP-01,Sponsored Products,175.83,28157,850,81,3355.92,USD,false
+2026-11-23,amazon_retail,A-SB-02,Sponsored Brands,96.13,12961,337,23,1216.25,USD,false
+2026-11-24,amazon_retail,A-SP-01,Sponsored Products,168.30,25935,740,62,2515.32,USD,false
+2026-11-24,amazon_retail,A-SB-02,Sponsored Brands,88.10,11250,288,20,1028.19,USD,false
+2026-11-25,amazon_retail,A-SP-01,Sponsored Products,157.50,28334,850,83,3582.99,USD,false
+2026-11-25,amazon_retail,A-SB-02,Sponsored Brands,91.30,11481,284,22,1171.18,USD,false
+2026-11-26,amazon_retail,A-SP-01,Sponsored Products,166.02,28336,846,82,3660.33,USD,false
+2026-11-26,amazon_retail,A-SB-02,Sponsored Brands,82.10,12853,304,20,1073.27,USD,false
+2026-11-27,amazon_retail,A-SP-01,Sponsored Products,168.03,27940,797,78,3454.49,USD,false
+2026-11-27,amazon_retail,A-SB-02,Sponsored Brands,84.31,12498,335,25,1468.81,USD,false
+2026-11-28,amazon_retail,A-SP-01,Sponsored Products,172.30,25728,767,77,3379.37,USD,false
+2026-11-28,amazon_retail,A-SB-02,Sponsored Brands,92.73,12859,346,25,1330.18,USD,false
+2026-11-29,amazon_retail,A-SP-01,Sponsored Products,167.28,27491,849,74,2988.47,USD,false
+2026-11-29,amazon_retail,A-SB-02,Sponsored Brands,89.38,12801,299,23,1278.49,USD,false
+2026-11-30,amazon_retail,A-SP-01,Sponsored Products,156.40,25468,710,69,3005.89,USD,false
+2026-11-30,amazon_retail,A-SB-02,Sponsored Brands,82.16,12464,293,20,1043.24,USD,false
+2026-12-01,amazon_retail,A-SP-01,Sponsored Products,168.03,27607,821,70,3139.82,USD,false
+2026-12-01,amazon_retail,A-SB-02,Sponsored Brands,96.15,13027,343,24,1266.84,USD,false
+2026-12-02,amazon_retail,A-SP-01,Sponsored Products,154.11,28358,827,73,3008.08,USD,false
+2026-12-02,amazon_retail,A-SB-02,Sponsored Brands,83.47,11925,291,19,1122.41,USD,false
+2026-12-04,amazon_retail,A-SP-01,Sponsored Products,169.31,23644,729,67,2846.87,USD,false
+2026-12-04,amazon_retail,A-SB-02,Sponsored Brands,89.36,13086,328,24,1388.95,USD,false
+2026-12-05,amazon_retail,A-SP-01,Sponsored Products,144.53,25436,723,70,2840.74,USD,false
+2026-12-05,amazon_retail,A-SB-02,Sponsored Brands,81.59,11664,292,18,912.37,USD,false
+2026-12-06,amazon_retail,A-SP-01,Sponsored Products,164.67,24828,712,62,2761.79,USD,false
+2026-12-06,amazon_retail,A-SB-02,Sponsored Brands,98.46,11056,271,17,900.28,USD,false

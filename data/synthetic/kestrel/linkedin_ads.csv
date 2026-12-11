@@ -1,0 +1,29 @@
+date,channel,campaign_id,campaign_name,spend,impressions,clicks,conversions,revenue,new_customers,sqls,pipeline_usd,currency,deduplicated
+2026-11-23,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,436.70,38519,246,7,0.00,2,5,3197.73,USD,true
+2026-11-23,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,237.77,27461,117,3,0.00,0,0,1725.73,USD,true
+2026-11-24,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,407.38,39700,229,8,0.00,4,10,2869.43,USD,true
+2026-11-24,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,254.78,28651,108,3,0.00,2,5,1788.29,USD,true
+2026-11-25,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,399.22,37041,232,8,0.00,3,6,3257.16,USD,true
+2026-11-25,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,266.19,28828,119,3,0.00,0,1,1807.49,USD,true
+2026-11-26,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,416.44,40846,230,6,0.00,2,5,2953.74,USD,true
+2026-11-26,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,240.70,27123,100,2,0.00,0,0,1977.38,USD,true
+2026-11-27,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,460.83,35281,202,7,0.00,4,8,3170.28,USD,true
+2026-11-27,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,265.28,27737,106,3,0.00,1,2,1598.73,USD,true
+2026-11-28,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,416.15,38968,215,6,0.00,4,8,2947.31,USD,true
+2026-11-28,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,258.23,30388,130,3,0.00,1,2,1774.31,USD,true
+2026-11-29,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,391.22,37254,237,8,0.00,4,10,3243.91,USD,true
+2026-11-29,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,279.38,29128,117,3,0.00,2,5,2001.09,USD,true
+2026-11-30,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,397.45,34807,223,6,0.00,1,2,3232.26,USD,true
+2026-11-30,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,282.19,28781,116,3,0.00,1,2,2104.62,USD,true
+2026-12-01,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,400.38,37248,227,6,0.00,1,2,2841.44,USD,true
+2026-12-01,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,269.15,31570,123,3,0.00,1,1,1847.02,USD,true
+2026-12-02,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,411.19,40875,253,7,0.00,2,5,3060.05,USD,true
+2026-12-02,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,264.97,29470,116,3,0.00,0,0,1946.63,USD,true
+2026-12-03,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,463.44,39671,231,7,0.00,4,8,2989.87,USD,true
+2026-12-03,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,250.20,29568,126,3,0.00,1,2,2122.75,USD,true
+2026-12-04,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,461.48,38269,213,7,0.00,1,2,3002.64,USD,true
+2026-12-04,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,271.76,32830,127,3,0.00,0,1,2096.35,USD,true
+2026-12-05,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,439.61,39557,236,8,0.00,3,7,3282.63,USD,true
+2026-12-05,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,295.93,27360,110,3,0.00,0,1,1956.21,USD,true
+2026-12-06,linkedin_ads,LI-ABM-01,ABM Accounts - Demo,423.24,37746,230,6,0.00,1,1,3280.32,USD,true
+2026-12-06,linkedin_ads,LI-LEADGEN-02,Lead Gen - Ops Leaders,296.32,28983,120,3,0.00,0,1,2102.79,USD,true

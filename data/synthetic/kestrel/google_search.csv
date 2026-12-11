@@ -1,0 +1,29 @@
+date,channel,campaign_id,campaign_name,spend,impressions,clicks,conversions,revenue,new_customers,sqls,pipeline_usd,currency,deduplicated
+2026-11-23,google_search,GS-BRAND-01,Brand Terms,163.80,11146,556,37,0.00,17,38,2775.26,USD,true
+2026-11-23,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,342.72,52322,964,27,0.00,10,22,2312.87,USD,true
+2026-11-24,google_search,GS-BRAND-01,Brand Terms,176.31,10996,550,33,0.00,15,34,2896.55,USD,true
+2026-11-24,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,313.41,55866,1049,34,0.00,10,21,2462.91,USD,true
+2026-11-25,google_search,GS-BRAND-01,Brand Terms,168.65,12095,606,40,0.00,17,37,2298.78,USD,true
+2026-11-25,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,306.84,48852,938,29,0.00,10,22,1938.33,USD,true
+2026-11-26,google_search,GS-BRAND-01,Brand Terms,191.86,11263,599,33,0.00,11,23,2864.74,USD,true
+2026-11-26,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,318.72,50610,1050,35,0.00,7,14,2145.48,USD,true
+2026-11-27,google_search,GS-BRAND-01,Brand Terms,194.08,12517,643,40,0.00,18,40,2292.37,USD,true
+2026-11-27,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,372.26,55697,1194,36,0.00,14,30,2196.80,USD,true
+2026-11-28,google_search,GS-BRAND-01,Brand Terms,194.87,12092,617,34,0.00,16,35,2803.56,USD,true
+2026-11-28,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,354.98,55550,1054,35,0.00,11,25,2318.49,USD,true
+2026-11-29,google_search,GS-BRAND-01,Brand Terms,195.16,11244,520,32,0.00,17,38,2471.95,USD,true
+2026-11-29,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,307.72,51928,962,27,0.00,7,15,1997.61,USD,true
+2026-11-30,google_search,GS-BRAND-01,Brand Terms,174.94,11221,517,33,0.00,11,25,2895.21,USD,true
+2026-11-30,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,366.52,48094,939,27,0.00,8,17,2496.42,USD,true
+2026-12-01,google_search,GS-BRAND-01,Brand Terms,190.16,11349,598,38,0.00,16,34,2725.12,USD,true
+2026-12-01,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,340.41,54685,1040,33,0.00,10,21,1983.90,USD,true
+2026-12-02,google_search,GS-BRAND-01,Brand Terms,193.25,11362,613,33,0.00,12,27,2490.61,USD,true
+2026-12-02,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,339.14,51611,1100,33,0.00,11,24,2347.85,USD,true
+2026-12-03,google_search,GS-BRAND-01,Brand Terms,197.17,12604,591,32,0.00,12,26,2696.38,USD,true
+2026-12-03,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,347.26,47802,968,30,0.00,4,10,2542.82,USD,true
+2026-12-04,google_search,GS-BRAND-01,Brand Terms,195.34,12766,594,36,0.00,16,36,2326.78,USD,true
+2026-12-04,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,338.59,55288,1151,34,0.00,6,12,2564.72,USD,true
+2026-12-05,google_search,GS-BRAND-01,Brand Terms,174.41,12333,585,32,0.00,12,27,2556.43,USD,true
+2026-12-05,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,366.52,49047,928,25,0.00,5,10,2436.48,USD,true
+2026-12-06,google_search,GS-BRAND-01,Brand Terms,202.23,12693,606,35,0.00,15,34,2387.57,USD,true
+2026-12-06,google_search,GS-NONBRAND-02,Generic Revenue Ops Terms,344.68,55470,1167,37,0.00,9,21,2533.70,USD,true
