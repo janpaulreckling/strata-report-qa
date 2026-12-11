@@ -90,13 +90,26 @@ RUN_LIVE=1 GEMINI_API_KEY=your-key pytest -m live -v
 
 ## Live Gemini Verification
 
-This section records the most recent live run. It is separate from the offline suite and is not part of CI.
+This section records the most recent live run against the real Gemini API. It is separate from the offline suite and is not part of CI. The offline suite (74 tests) remains the release gate.
 
-- **Command:** `RUN_LIVE=1 GEMINI_API_KEY=$GEMINI_API_KEY pytest -m live -v`
-- **Date of last run:** 2026-12-10
-- **Result:** `3 skipped, 74 deselected`. The three live tests (`voltgear`, `panelverse`, `kestrel`) did **not** run, because `GEMINI_API_KEY` was not set in the environment of the run. No live model output was produced, so no live verdicts are claimed here.
-- **What is verified offline instead:** the live code path (request config, JSON mapping onto the closed vocabulary, and fallback to offline on failure) is covered by fake-client tests in `tests/test_verifier.py`, which run without network access.
-- **Next step:** re-run the command above with a real key, then replace this entry with the model name (`GEMINI_MODEL`), the pass/fail counts and the date.
+- **Date:** 2026-12-10
+- **Command:** `RUN_LIVE=1 pytest -m live -v` (key read from the macOS Keychain for the run, not stored in the repo)
+- **Model:** `gemini-3.5-flash-lite`, set via `GEMINI_MODEL`. The default in code, `gemini-2.5-flash`, returned `404 NOT_FOUND` ("no longer available to new users") on this key, so the default needs updating.
+- **Pytest result:** `2 failed, 1 passed, 74 deselected`
+
+| Client | Pytest | Valid claims `SUPPORTED` | Planted errors caught | Planted errors missed |
+|---|---|---|---|---|
+| VoltGear | PASS | 4 / 4 | 2 / 2 | none |
+| PanelVerse | FAIL | 3 / 3 | 1 / 2 (`PERIOD_MISMATCH`) | "Blended CPA dropped by 20%": `NEEDS_HUMAN_REVIEW` / `UNSUPPORTED_EVIDENCE` instead of `CONTRADICTED` / `DIRECTION_MISMATCH` |
+| Kestrel | FAIL | 3 / 3 | 1 / 2 (organic webinar: `UNSUPPORTED_EVIDENCE`) | "Blended CAC decreased by 18%": `NEEDS_HUMAN_REVIEW` / `UNSUPPORTED_EVIDENCE` instead of `CONTRADICTED` / `DIRECTION_MISMATCH` |
+
+**Result: 0 false positives, 2 false negatives out of 6 planted errors.**
+
+**Root cause of the two misses:** the model extracted "Blended" correctly as a scope word but put it into `unknown_dimensions`. The prompt lists unknown dimensions as "anything named that is not a channel", and "blended" fits that description. The verifier then correctly reports "dimension not present in source CSVs", so the claim is never checked for direction. The offline parser does not have this problem.
+
+**Planned fix (not yet applied):** treat "blended", "overall", "total" and "all channels" as a scope with no channel filter. Apply this in the prompt and as a deterministic normalization in `draft_to_claim`. Add a regression test for the exact claim lines, then re-run the live suite.
+
+**Not claimed:** these results show one live run on 2026-12-10 with one model. Model output can vary between runs, and a later run may differ.
 
 ## Synthetic data
 
