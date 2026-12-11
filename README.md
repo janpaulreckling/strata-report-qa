@@ -92,7 +92,19 @@ RUN_LIVE=1 GEMINI_API_KEY=your-key pytest -m live -v
 
 This section records the most recent live run against the real Gemini API. It is separate from the offline suite and is not part of CI. The offline suite (77 tests) remains the release gate.
 
-### Run 2 (current): 2026-12-10, after the scope-word fix
+### Run 3 (current): 2026-12-11, offline and live re-check
+
+- **Offline suite:** `77 passed` (`pytest -q`, `GEMINI_API_KEY` unset)
+- **Live command:** `RUN_LIVE=1 pytest -m live -v`, key passed as an environment variable for the run only, not stored in the repo
+- **Live pytest result:** `3 passed, 77 deselected`
+- **Model:** `gemini-3.5-flash-lite`
+- **Streamlit check (live mode):** VoltGear, PanelVerse and Kestrel Cloud gave the same verdicts as the offline run
+
+**Result: 0 false positives, 0 false negatives** (6 of 6 planted errors caught, 10 of 10 valid claims `SUPPORTED`).
+
+Gemini sometimes extracts claim lines with a leading `- ` or without thousands separators (e.g. `$4927.31`). The verdicts are unchanged.
+
+### Run 2: 2026-12-10, after the scope-word fix
 
 - **Command:** `RUN_LIVE=1 pytest -m live -v` (key read from the macOS Keychain for the run, not stored in the repo)
 - **Model:** `gemini-3.5-flash-lite`, now the default in code (`DEFAULT_GEMINI_MODEL`). The previous default `gemini-2.5-flash` returned `404 NOT_FOUND` for this key.
